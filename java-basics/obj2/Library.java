@@ -81,6 +81,7 @@ class Exemplaire{
 
 public class Library {
     private String name;
+    private ArrayList<Exemplaire> books = new ArrayList();
 
     public Library(String name){
         this.name = name;
@@ -90,6 +91,10 @@ public class Library {
 
     public String getName(){
         return name;
+    }
+
+    public int getNumEx(){
+        return books.size();
     }
 
 
