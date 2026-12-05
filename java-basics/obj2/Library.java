@@ -131,6 +131,25 @@ public class Library {
         return list;
     }
 
+    public int compterExemplaires(Oeuvre op){
+        int counter = 0;
+        for(Exemplaire ex : books){
+            if(ex.getOeuvre() == op) counter++;
+        }
+        return counter;
+    }
+
+    public void afficherAuteur(boolean awa){
+        for(Exemplaire ex : books){
+            if(ex.getOeuvre().getAuteur().getPrize() == awa)
+                System.out.println(ex.getOeuvre().getAuteur().getName());
+        }
+    }
+
+    public void afficherAuteur(){
+        afficherAuteur(true);
+    }
+
     public static void afficherExemplaires(ArrayList<Exemplaire> exemplaires) {
         for (Exemplaire exemplaire : exemplaires) {
             System.out.print("\t");
