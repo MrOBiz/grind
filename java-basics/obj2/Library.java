@@ -22,7 +22,7 @@ class Auteur {
 
 class Oeuvre {
     private String title;
-    private Auteur auteur;
+    private final Auteur auteur;
     private String language;
 
     public Oeuvre(String title, Auteur auteur, String language){
@@ -31,12 +31,18 @@ class Oeuvre {
         this.language = language;
     }
 
+    public Oeuvre(String title, Auteur auteur){
+        this.title = title;
+        this.auteur = auteur;
+        this.language = "francais";
+    }
+
     public String getTitle(){
         return title;
     }
 
-    public String getAuteur(){
-        return auteur.getName();
+    public Auteur getAuteur(){
+        return auteur;
     }
 
     public String getLanguage(){
