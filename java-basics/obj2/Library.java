@@ -61,7 +61,7 @@ class Exemplaire{
     public Exemplaire(Oeuvre oeuvre){
         this.oeuvre = oeuvre;
 
-        System.out.println(oeuvre.getTitle() + ", " + oeuvre.getAuteur()
+        System.out.println(oeuvre.getTitle() + ", " + oeuvre.getAuteur().getName()
                 + ", in " + oeuvre.getLanguage());
     }
 
@@ -69,7 +69,7 @@ class Exemplaire{
         this.oeuvre = other.oeuvre;
 
         System.out.println("Copy of --> " + oeuvre.getTitle()
-                        + ", " + oeuvre.getAuteur()
+                        + ", " + oeuvre.getAuteur().getName()
                         + ", in " + oeuvre.getLanguage() + "\n");
     }
 
