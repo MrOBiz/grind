@@ -104,7 +104,25 @@ public class Library {
     }
 
     public void stock(Oeuvre op, int num){
-        books.add(op);
+        for(int i = 0; i < num; i++) {
+            books.add(new Exemplaire(op));
+        }
+    }
+
+    public void stock(Oeuvre op){
+        books.add(new Exemplaire(op));
+    }
+
+    public ArrayList<Exemplaire> listerExemplaires(String langue){
+        ArrayList<Exemplaire> list = new ArrayList<>();
+        for(Exemplaire ex : books){
+            if(ex.getOeuvre().getLanguage().equals(langue)) list.add(ex);
+        }
+        return list;
+    }
+
+    public ArrayList<Exemplaire> listerExemplaires(){
+        return books;
     }
 
     public static void afficherExemplaires(ArrayList<Exemplaire> exemplaires) {
