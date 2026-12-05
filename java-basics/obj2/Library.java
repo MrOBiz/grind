@@ -97,6 +97,9 @@ public class Library {
         return books.size();
     }
 
+    public void stock(Oeuvre op, int num){
+        books.add(op);
+    }
 
     public static void afficherExemplaires(ArrayList<Exemplaire> exemplaires) {
         for (Exemplaire exemplaire : exemplaires) {
@@ -118,11 +121,11 @@ public class Library {
         Oeuvre o5 = new Oeuvre("The count of Monte-Cristo", a2, "anglais");
 
         Library biblio = new Library("municipale");
-        biblio.stocker(o1, 2);
-        biblio.stocker(o2);
-        biblio.stocker(o3, 3);
-        biblio.stocker(o4);
-        biblio.stocker(o5);
+        biblio.stock(o1, 2);
+        biblio.stock(o2);
+        biblio.stock(o3, 3);
+        biblio.stock(o4);
+        biblio.stock(o5);
 
         // ...
         System.out.println("La bibliotheque " + biblio.getName() + " offre ");
