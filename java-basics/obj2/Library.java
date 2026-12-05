@@ -114,6 +114,8 @@ public class Library {
     }
 
     public ArrayList<Exemplaire> listerExemplaires(String langue){
+        if(langue.equals("")) return listerExemplaires();
+
         ArrayList<Exemplaire> list = new ArrayList<>();
         for(Exemplaire ex : books){
             if(ex.getOeuvre().getLanguage().equals(langue)) list.add(ex);
@@ -122,7 +124,11 @@ public class Library {
     }
 
     public ArrayList<Exemplaire> listerExemplaires(){
-        return books;
+        ArrayList<Exemplaire> list = new ArrayList<>();
+        for(Exemplaire ex : books){
+            list.add(ex);
+        }
+        return list;
     }
 
     public static void afficherExemplaires(ArrayList<Exemplaire> exemplaires) {
