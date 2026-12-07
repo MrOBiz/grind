@@ -2,15 +2,19 @@ package obj3;
 
 public class Figures {
     public static void main(String[] args){
-        RectangleColore r = new RectangleColore(4.3, 12.5, 4);
-        System.out.println(r.getLargeur());
+        RectangleColore r = new RectangleColore(12.3,43.2, 1.2, 3.4, 4);
+        r.affiche();
+
+        Cercle c = new Cercle (2.3, 4.5, 12.2);
+        c.affiche();
     }
 }
 
-class Rectangle {
+class Rectangle extends Figure{
     private double largeur;
     private double longueur;
-    public Rectangle(double largeur, double longueur) {
+    public Rectangle(double largeur, double longueur, double x, double y) {
+        super(x, y);
         this.largeur = largeur;
         this.longueur = longueur;
     }
@@ -30,15 +34,14 @@ class Rectangle {
         longueur = l;
     }
 }
-class Cercle {
+class Cercle extends Figure{
     // abscisse du centre
     private double x;
     // ordonnée du centre
     private double y;
     private double rayon;
     public Cercle(double x, double y, double r) {
-        this.x = x;
-        this.y = y;
+        super(x, y);
         rayon = r;
     }
     public void affiche() {
@@ -72,8 +75,8 @@ class Cercle {
 
 class RectangleColore extends Rectangle{
     private int couleur;
-    public RectangleColore(double largeur, double longueur, int couleur) {
-        super(largeur, longueur);
+    public RectangleColore(double largeur, double longueur, double x, double y, int couleur) {
+        super(largeur, longueur, x, y);
         this.couleur = couleur;
     }
 }
