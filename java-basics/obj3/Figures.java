@@ -7,6 +7,7 @@ public class Figures {
 
         Cercle c = new Cercle (2.3, 4.5, 12.2);
         c.affiche();
+        System.out.println(c.estInterieur(2,3));
     }
 }
 
@@ -33,7 +34,14 @@ class Rectangle extends Figure{
     public void setLongueur(double l) {
         longueur = l;
     }
+
+    public void affiche(){
+        super.affiche();
+        System.out.println("Larg: " + largeur);
+        System.out.println("Longueur: " + longueur);
+    }
 }
+
 class Cercle extends Figure{
     // abscisse du centre
     private double x;
@@ -45,7 +53,9 @@ class Cercle extends Figure{
         rayon = r;
     }
     public void affiche() {
-        System.out.println("centre = (" + x + ", " + y + ")");
+        //System.out.println("centre = (" + x + ", " + y + ")");
+        super.affiche();
+        System.out.println("Rayon: " + rayon);
     }
     public double getX() {
         return x;
@@ -61,7 +71,7 @@ class Cercle extends Figure{
         return Math.PI * rayon * rayon;
     }
     public boolean estInterieur(double x, double y) {
-        return (((x - this.x) * (x - this.x) + (y - this.y) * (y - this.y))
+        return (((x - super.x) * (x - super.x) + (y - super.y) * (y - super.y))
                 <= rayon * rayon);
     }
     public double getRayon() {
@@ -79,6 +89,11 @@ class RectangleColore extends Rectangle{
         super(largeur, longueur, x, y);
         this.couleur = couleur;
     }
+
+    public void affiche(){
+        super.affiche();
+        System.out.println("couleur: " + couleur);
+    }
 }
 
 class Figure{
@@ -90,7 +105,7 @@ class Figure{
     }
 
     public void affiche(){
-        System.out.println("x: " + x + " y: " + y);
+        System.out.println("Centre (x: " + x + " y: " + y + ")");
     }
 }
 
