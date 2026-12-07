@@ -69,4 +69,12 @@ class Cercle {
     }
 }
 
+class RectangleColore extends Rectangle{
+    private int couleur;
+    public RectangleColore(double largeur, double longueur, int couleur) {
+        super(largeur, longueur);
+        this.couleur = couleur;
+    }
+}
+
 
