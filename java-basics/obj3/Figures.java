@@ -2,7 +2,8 @@ package obj3;
 
 public class Figures {
     public static void main(String[] args){
-
+        RectangleColore r = new RectangleColore(4.3, 12.5, 4);
+        System.out.println(r.getLargeur());
     }
 }
 
@@ -74,6 +75,19 @@ class RectangleColore extends Rectangle{
     public RectangleColore(double largeur, double longueur, int couleur) {
         super(largeur, longueur);
         this.couleur = couleur;
+    }
+}
+
+class Figure{
+    double x, y;
+
+    public Figure(double x, double y){
+        this.x = x;
+        this.y = y;
+    }
+
+    public void affiche(){
+        System.out.println("x: " + x + " y: " + y);
     }
 }
 
