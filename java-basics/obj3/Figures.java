@@ -71,7 +71,7 @@ class Cercle extends Figure{
         return Math.PI * rayon * rayon;
     }
     public boolean estInterieur(double x, double y) {
-        return (((x - super.x) * (x - super.x) + (y - super.y) * (y - super.y))
+        return (((x - super.getX()) * (x - super.getX()) + (y - super.getY()) * (y - super.getY()))
                 <= rayon * rayon);
     }
     public double getRayon() {
@@ -97,7 +97,15 @@ class RectangleColore extends Rectangle{
 }
 
 class Figure{
-    double x, y;
+    private double x, y;
+
+    public double getX(){
+        return x;
+    }
+
+    public double getY(){
+        return y;
+    }
 
     public Figure(double x, double y){
         this.x = x;
