@@ -62,7 +62,7 @@ class Boite{
     }
 
     public double affranchir(){
-        for(int i = 0; i <= counter; i++){
+        for(int i = 0; i < counter; i++){
             if(list[i].getAdresse().isEmpty()) {
                 list[i].setValid(false);
                 invalides++;
@@ -78,20 +78,20 @@ class Boite{
             if(list[i] instanceof Lettre) {
                 double base = (((Lettre) list[i]).getFormat().equals("A4"))?
                                 2.50 : 3.50;
-                list[i].setPrix(base + list[i].getPoids());
+                list[i].setPrix(base + list[i].getPoids()/1000.0);
             }else if(list[i] instanceof Publicite) {
-                list[i].setPrix(5.0*list[i].getPoids());
+                list[i].setPrix(5.0*list[i].getPoids()/1000.0);
             }else if(list[i] instanceof Colis) {
                 list[i].setPrix(0.25*((Colis) list[i]).getVolume()
-                        + list[i].getPoids());
+                        + list[i].getPoids()/1000.0);
             }
 
             if(list[i].getMode()) list[i].setPrix(list[i].getPrix()*2.0);
         }
 
         double total = 0.0;
-        for(Contenu cont : list){
-            total += cont.getPrix();
+        for(int i = 0; i < counter; i++){
+            if(list[i].getValid()) total += list[i].getPrix();
         }
 
         return total;
@@ -129,6 +129,10 @@ class Contenu{
 
     public void setPrix(double val){
         prix = val;
+    }
+
+    public boolean getValid(){
+        return valid;
     }
 
     public void setValid(boolean val){
