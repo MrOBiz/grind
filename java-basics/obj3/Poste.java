@@ -57,6 +57,10 @@ class Boite{
       return invalides;
     }
 
+    public void afficher(){
+        System.out.println("THE END");
+    }
+
     public double affranchir(){
         for(int i = 0; i <= counter; i++){
             if(list[i].getAdresse().isEmpty()) {
