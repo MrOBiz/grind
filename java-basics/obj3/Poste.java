@@ -2,7 +2,7 @@ package obj3;
 
 // PROGRAMME PRINCIPAL (A NE PAS MODIFIER)
 class Poste {
-    /*public static void  main(String args[]) {
+    public static void  main(String args[]) {
         //Cr'eation d'une boite-aux-lettres
         // 30  est la capacit'e maximale de la
         // boite aux lettres
@@ -34,5 +34,56 @@ class Poste {
 
         System.out.println("La boite contient " + boite.courriersInvalides()
                 + " courriers invalides");
-    }*/
+    }
+}
+
+class Boite{
+    private int capacity;
+
+    public Boite(int capacity){
+        this.capacity = capacity;
+    }
+
+}
+
+class Contenu{
+    private int poids;
+    private boolean mode;
+    private String adresse;
+
+    public Contenu(int poids, boolean mode, String adresse){
+        this.poids = poids;
+        this.mode = mode;
+        this.adresse = adresse;
+    }
+}
+
+class Publicite{
+    private int poids;
+    private boolean mode;
+    private String adresse;
+
+    public Publicite(int poids, boolean mode, String adresse){
+        this.poids = poids;
+        this.mode = mode;
+        this.adresse = adresse;
+    }
+}
+
+class Lettre extends Contenu{
+    private String format;
+
+    public Lettre(int poids, boolean mode, String adresse, String format){
+        super(poids, mode, adresse);
+        this.format = format;
+    }
+}
+
+class Colis extends Contenu{
+    private int volume;
+
+    public Colis(int poids, boolean mode, String adresse, String format){
+        super(poids, mode, adresse);
+        this.volume = volume;
+    }
 }
