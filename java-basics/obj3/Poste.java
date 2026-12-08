@@ -55,8 +55,28 @@ class Boite{
 
     public double affranchir(){
         for(int i = 0; i <= counter; i++){
-            if(list[i].getAdresse().isEmpty()) System.out.println("(INVALIDE)");
-            if(list[i] instanceof Colis && ((Colis) list[i]).getVolume() >= 50) System.out.println("(VOLUME INVALIDE)");
+            if(list[i].getAdresse().isEmpty()) {
+                list[i].setValid(false);
+                continue;
+            }
+
+            if(list[i] instanceof Colis && ((Colis) list[i]).getVolume() >= 50) {
+                list[i].setValid(false);
+                continue;
+            }
+
+            if(list[i] instanceof Lettre) {
+                double base = (((Lettre) list[i]).getFormat().equals("A4"))?
+                                2.50 : 3.50;
+                list[i].setPrix(base + list[i].getPoids());
+            }else if(list[i] instanceof Publicite) {
+                list[i].setPrix(5.0*list[i].getPoids());
+            }else if(list[i] instanceof Colis) {
+                list[i].setPrix(0.25*((Colis) list[i]).getVolume()
+                        + list[i].getPoids());
+            }
+
+            if(list[i].getMode()) list[i].setPrix(list[i].getPrix()*2.0);
         }
     }
 }
@@ -65,6 +85,8 @@ class Contenu{
     private int poids;
     private boolean mode;
     private String adresse;
+    private boolean valid = true;
+    private double prix = 0.0;
 
     public Contenu(int poids, boolean mode, String adresse){
         this.poids = poids;
@@ -74,6 +96,26 @@ class Contenu{
 
     public String getAdresse(){
         return adresse;
+    }
+
+    public boolean getMode(){
+        return mode;
+    }
+
+    public int getPoids(){
+        return poids;
+    }
+
+    public double getPrix(){
+        return prix;
+    }
+
+    public void setPrix(double val){
+        prix = val;
+    }
+
+    public void setValid(boolean val){
+        valid = val;
     }
 }
 
@@ -89,6 +131,10 @@ class Lettre extends Contenu{
     public Lettre(int poids, boolean mode, String adresse, String format){
         super(poids, mode, adresse);
         this.format = format;
+    }
+
+    public String getFormat(){
+        return format;
     }
 }
 
