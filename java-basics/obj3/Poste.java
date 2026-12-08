@@ -2,7 +2,7 @@ package obj3;
 
 // PROGRAMME PRINCIPAL (A NE PAS MODIFIER)
 class Poste {
-    /*public static void  main(String args[]) {
+    public static void  main(String args[]) {
         //Cr'eation d'une boite-aux-lettres
         // 30  est la capacit'e maximale de la
         // boite aux lettres
@@ -34,5 +34,9 @@ class Poste {
 
         System.out.println("La boite contient " + boite.courriersInvalides()
                 + " courriers invalides");
-    }*/
+    }
+}
+
+class Boite{
+
 }
