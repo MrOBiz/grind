@@ -58,7 +58,9 @@ class Boite{
     }
 
     public void afficher(){
-        System.out.println("THE END");
+        for(int i = 0; i < counter; i++){
+            list[i].print();
+        }
     }
 
     public double affranchir(){
@@ -111,6 +113,14 @@ class Contenu{
         this.adresse = adresse;
     }
 
+    public void print(){
+        System.out.println(this.getClass().getSimpleName());
+        System.out.println("        Poids: " + this.poids);
+        System.out.println("        Express: " + ((this.mode)? "YES":"NO"));
+        System.out.println("        Destination: " + this.adresse);
+        System.out.println("        Prix: " + this.prix);
+    }
+
     public String getAdresse(){
         return adresse;
     }
@@ -154,6 +164,11 @@ class Lettre extends Contenu{
         this.format = format;
     }
 
+    public void print(){
+        super.print();
+        System.out.println("        Format: " + this.format);
+    }
+
     public String getFormat(){
         return format;
     }
@@ -165,6 +180,11 @@ class Colis extends Contenu{
     public Colis(int poids, boolean mode, String adresse, int volume){
         super(poids, mode, adresse);
         this.volume = volume;
+    }
+
+    public void print(){
+        super.print();
+        System.out.println("        Volume: " + this.volume);
     }
 
     public int getVolume(){
