@@ -40,7 +40,7 @@ class Poste {
 class Boite{
     private int capacity;
     private Contenu[] list;
-    private int counter;
+    private int counter, invalides;
 
     public Boite(int capacity){
         this.capacity = capacity;
@@ -53,15 +53,21 @@ class Boite{
         counter ++;
     }
 
+    public int courriersInvalides(){
+      return invalides;
+    }
+
     public double affranchir(){
         for(int i = 0; i <= counter; i++){
             if(list[i].getAdresse().isEmpty()) {
                 list[i].setValid(false);
+                invalides++;
                 continue;
             }
 
             if(list[i] instanceof Colis && ((Colis) list[i]).getVolume() >= 50) {
                 list[i].setValid(false);
+                invalides++;
                 continue;
             }
 
@@ -78,6 +84,13 @@ class Boite{
 
             if(list[i].getMode()) list[i].setPrix(list[i].getPrix()*2.0);
         }
+
+        double total = 0.0;
+        for(Contenu cont : list){
+            total += cont.getPrix();
+        }
+
+        return total;
     }
 }
 
