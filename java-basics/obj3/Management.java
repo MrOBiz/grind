@@ -11,7 +11,7 @@ public class Management {
         Professor p = new Professor("Mathieu", "LMEP", "PHYS", 1998, false, 1000);
         Student a = new Student("Yvan", "SYSCOM", 2011, true, 4.5);
         Student b = new Student("Gaston", "SYSCOM", 2013, true, 6.0);
-        ExchgStudent c = new ExchgStudent("Born", "INFO", 2012, true, "KTH");
+        ExchangeStudent c = new ExchangeStudent("Born", "INFO", 2012, true, "KTH");
 
         list.add(a);
         list.add(b);
@@ -21,11 +21,12 @@ public class Management {
 
         System.out.println("There are " + list.size() + " people in the system");
         for(Person per : list){
+            System.out.println("===" + per.getClass().getSimpleName() + "===");
             per.print();
             System.out.println(per.getName() + " Has been registered for "
                                 + (Calendar.getInstance().get(Calendar.YEAR) - per.getYear())
                                 + " years");
-            if(per.isStudent()) System.out.println(per.getName() + "is a STUDENT");
+            if(per.isStudent()) System.out.println(per.getName() + " is a STUDENT");
         }
     }
 }
@@ -91,10 +92,10 @@ class Professor extends Person{
     }
 }
 
-class ExchgStudent extends Person{
+class ExchangeStudent extends Person{
     private String origin;
 
-    public ExchgStudent(String name, String section, int year, boolean stud, String origin){
+    public ExchangeStudent(String name, String section, int year, boolean stud, String origin){
         super(name, section, year, stud);
         this.origin = origin;
     }
