@@ -52,6 +52,13 @@ class Boite{
         list[counter] = cont;
         counter ++;
     }
+
+    public double affranchir(){
+        for(int i = 0; i <= counter; i++){
+            if(list[i].getAdresse().isEmpty()) System.out.println("(INVALIDE)");
+            if(list[i] instanceof Colis && ((Colis) list[i]).getVolume() >= 50) System.out.println("(VOLUME INVALIDE)");
+        }
+    }
 }
 
 class Contenu{
@@ -63,6 +70,10 @@ class Contenu{
         this.poids = poids;
         this.mode = mode;
         this.adresse = adresse;
+    }
+
+    public String getAdresse(){
+        return adresse;
     }
 }
 
@@ -87,5 +98,9 @@ class Colis extends Contenu{
     public Colis(int poids, boolean mode, String adresse, int volume){
         super(poids, mode, adresse);
         this.volume = volume;
+    }
+
+    public int getVolume(){
+        return volume;
     }
 }
