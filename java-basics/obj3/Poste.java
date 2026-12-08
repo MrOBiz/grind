@@ -39,10 +39,18 @@ class Poste {
 
 class Boite{
     private int capacity;
-    private Contenu[] list = new Contenu[capacity];
+    private Contenu[] list;
+    private int counter;
 
     public Boite(int capacity){
         this.capacity = capacity;
+        this.list = new Contenu[capacity];
+    }
+
+    public void ajouterCourrier(Contenu cont){
+        if(counter >= capacity) return;
+        list[counter] = cont;
+        counter ++;
     }
 }
 
