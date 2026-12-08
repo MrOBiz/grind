@@ -39,11 +39,11 @@ class Poste {
 
 class Boite{
     private int capacity;
+    private Contenu[] list = new Contenu[capacity];
 
     public Boite(int capacity){
         this.capacity = capacity;
     }
-
 }
 
 class Contenu{
@@ -58,15 +58,9 @@ class Contenu{
     }
 }
 
-class Publicite{
-    private int poids;
-    private boolean mode;
-    private String adresse;
-
+class Publicite extends Contenu{
     public Publicite(int poids, boolean mode, String adresse){
-        this.poids = poids;
-        this.mode = mode;
-        this.adresse = adresse;
+        super(poids, mode, adresse);
     }
 }
 
@@ -82,7 +76,7 @@ class Lettre extends Contenu{
 class Colis extends Contenu{
     private int volume;
 
-    public Colis(int poids, boolean mode, String adresse, String format){
+    public Colis(int poids, boolean mode, String adresse, int volume){
         super(poids, mode, adresse);
         this.volume = volume;
     }
