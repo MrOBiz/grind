@@ -69,6 +69,7 @@ class Secretary extends Person{
         this.salary = salary;
     }
 
+    @Override
     public void print(){
         super.print();
         System.out.print(" salary: " + salary + "\n");
@@ -86,6 +87,7 @@ class Professor extends Person{
         this.teachingSection = teachingSection;
     }
 
+    @Override
     public void print(){
         super.print();
         System.out.print(" teaching at: " + teachingSection + " salary: " + salary + "\n");
@@ -100,6 +102,7 @@ class ExchangeStudent extends Person{
         this.origin = origin;
     }
 
+    @Override
     public void print(){
         super.print();
         System.out.print(" original university: " + origin + "\n");
@@ -114,6 +117,7 @@ class Student extends Person{
         this.average = average;
     }
 
+    @Override
     public void print(){
         super.print();
         System.out.print(" average: " + average + "\n");
