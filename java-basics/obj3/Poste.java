@@ -59,6 +59,8 @@ class Boite{
 
     public void afficher(){
         for(int i = 0; i < counter; i++){
+            System.out.println(list[i].getClass().getSimpleName());
+            if(!list[i].getValid()) System.out.println("   (INVALIDE)");
             list[i].print();
         }
     }
@@ -114,7 +116,6 @@ class Contenu{
     }
 
     public void print(){
-        System.out.println(this.getClass().getSimpleName());
         System.out.println("        Poids: " + this.poids);
         System.out.println("        Express: " + ((this.mode)? "YES":"NO"));
         System.out.println("        Destination: " + this.adresse);
