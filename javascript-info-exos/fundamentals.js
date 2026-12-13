@@ -21,3 +21,7 @@ console.log(user.name);
 
 delete user.name;
 console.log(user.name);
+
+for(let i=0; i<=3; i++){
+    console.log(i);
+}
