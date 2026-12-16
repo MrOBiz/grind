@@ -5,7 +5,11 @@ import java.util.Scanner;
 public class Connect4 {
     static Scanner sc = new Scanner(System.in);
     public static void main(String[] args){
-
+        Game g = new Game();
+        g.printBoard();
+        g.playToken(0,1);
+        g.playToken(0,2);
+        g.printBoard();
 
     }
 }
@@ -67,11 +71,11 @@ class Game {
         for(int i = 0; i < size; i++){
             for(int j = 0; j < size; j++){
                 if(board[i][j] == 0){
-                    System.out.print("*");
+                    System.out.print("* ");
                 }else if(board[i][j] == 1){
-                    System.out.print("O");
+                    System.out.print("O ");
                 }else if(board[i][j] == 2){
-                    System.out.print("X");
+                    System.out.print("X ");
                 }
             }
             System.out.println();
