@@ -1,7 +1,5 @@
 package obj3;
 
-
-
 public class Connect4 {
     public static void main(String[] args){
 
@@ -10,17 +8,29 @@ public class Connect4 {
 }
 
 class Player{
-    private int color = 1;
+    private int color;
     private String name;
 
 }
 
 class Game{
+    private int size = 8;
     private int[][] board;
 
     public Game (int size){
-        this.board = new int[size][size];
+        this.size = size;
+        board = new int[size][size];
     }
+
+    public Game (){
+        board = new int[size][size];
+    }
+
+    public boolean playToken(int column, int color){
+
+        return true;
+    }
+
 }
 
 class Match{
