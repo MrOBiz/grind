@@ -1,6 +1,9 @@
 package obj3;
 
+import java.util.Scanner;
+
 public class Connect4 {
+    static Scanner sc = new Scanner(System.in);
     public static void main(String[] args){
 
 
@@ -11,28 +14,48 @@ class Player{
     private int color;
     private String name;
 
+    public Player(int color, String name){
+        this.color = color;
+        this.name = name;
+    }
+
+    public int getColor(){
+        return color;
+    }
+
+    public String getName(){
+        return name;
+    }
+
 }
 
-class Game{
+class Game {
     private int size = 8;
     private int[][] board;
 
-    public Game (int size){
+    public Game() {
+        this(8);
+    }
+
+    public Game(int size) {
         this.size = size;
         board = new int[size][size];
     }
 
-    public Game (){
-        board = new int[size][size];
-    }
+    public boolean playToken(int column, int color) {
+        if (board[0][column] != 0) {
+            System.out.println("COLUMN " + (column + 1) + " FULL!");
+            return false;
+        }
 
-    public boolean playToken(int column, int color){
-
+        for (int i = 0; i < size; i++) {
+            if (board[size - 1 - i][column] == 0) {
+                board[size - 1 - i][column] = color;
+                break;
+            }
+        }
         return true;
     }
-
 }
 
-class Match{
-
-}
+class Match{ }
