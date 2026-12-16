@@ -21,3 +21,4 @@ console.log(user.name);
 
 delete user.name;
 console.log(user.name);
+
