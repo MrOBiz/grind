@@ -3,7 +3,7 @@ package obj3;
 import java.util.Scanner;
 
 public class Connect4 {
-    static Scanner sc = new Scanner(System.in);
+    public static Scanner sc = new Scanner(System.in);
     public static void main(String[] args){
         Game g = new Game();
         g.printBoard();
@@ -23,7 +23,7 @@ class Player{
         this.name = name;
     }
 
-    public void play(){}
+    public void play(Game game){}
 
     public int getColor(){
         return color;
@@ -41,8 +41,17 @@ class Human extends Player{
     }
 
     @Override
-    public void play(){
+    public void play(Game game){
+        int column;
 
+        game.printBoard();
+
+        do {
+            do {
+                System.out.println(getName() + " choose a column: ");
+                column = Connect4.sc.nextInt() - 1;
+            } while (column < 0 || column > game.getSize() -1);
+        }while(!game.playToken(column, getColor()));
     }
 }
 
@@ -52,7 +61,7 @@ class Computer extends Player{
     }
 
     @Override
-    public void play(){
+    public void play(Game game){
 
     }
 }
@@ -68,6 +77,10 @@ class Game {
     public Game(int size) {
         this.size = size;
         board = new int[size][size];
+    }
+
+    public int getSize(){
+        return size;
     }
 
     public boolean playToken(int column, int color) {
