@@ -56,6 +56,39 @@ class Game {
         }
         return true;
     }
+
+    public void printBoard(){
+        for(int l = 0; l < size; l++){
+            System.out.print("==");
+        }
+
+        System.out.println();
+
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                if(board[i][j] == 0){
+                    System.out.print("*");
+                }else if(board[i][j] == 1){
+                    System.out.print("O");
+                }else if(board[i][j] == 2){
+                    System.out.print("X");
+                }
+            }
+            System.out.println();
+        }
+
+        for(int k = 0; k < size; k++){
+            System.out.print((k+1) + " ");
+        }
+
+        System.out.println();
+
+        for(int l = 0; l < size; l++){
+            System.out.print("==");
+        }
+
+        System.out.println();
+    }
 }
 
 class Match{ }
