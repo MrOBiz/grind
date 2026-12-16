@@ -78,6 +78,20 @@ class Game {
                         return true;
                     }
                 }
+                if(board[i][j] != 0 && i < (size-3) && j < (size-3)){
+                    if(board[i][j] == board[i+1][j+1]
+                            && board[i][j] == board[i+2][j+2]
+                            && board[i][j] == board[i+3][j+3]){
+                        return true;
+                    }
+                }
+                if(board[i][j] != 0 && i < (size-3) && j >= 3){
+                    if(board[i][j] == board[i+1][j-1]
+                            && board[i][j] == board[i+2][j-2]
+                            && board[i][j] == board[i+3][j-3]){
+                        return true;
+                    }
+                }
             }
         }
         return false;
