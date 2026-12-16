@@ -23,6 +23,8 @@ class Player{
         this.name = name;
     }
 
+    public void play(){}
+
     public int getColor(){
         return color;
     }
@@ -31,6 +33,28 @@ class Player{
         return name;
     }
 
+}
+
+class Human extends Player{
+    public Human(int color, String name){
+        super(color, name);
+    }
+
+    @Override
+    public void play(){
+
+    }
+}
+
+class Computer extends Player{
+    public Computer(int color, String name){
+        super(color, name);
+    }
+
+    @Override
+    public void play(){
+
+    }
 }
 
 class Game {
