@@ -64,10 +64,17 @@ class Game {
     public boolean seek4(){
         for(int i = 0; i < size; i++){
             for(int j = 0; j < size; j++){
-                if(board[i][j] != 0 && j < (size-3)){
-                    if(board[i][j] == board[i][j+1]
-                        && board[i][j] == board[i][j+2]
-                        && board[i][j] == board[i][j+3]){
+                if(board[i][j] != 0 && j < (size-3)) {
+                    if (board[i][j] == board[i][j + 1]
+                            && board[i][j] == board[i][j + 2]
+                            && board[i][j] == board[i][j + 3]) {
+                        return true;
+                    }
+                }
+                if(board[i][j] != 0 && i < (size-3)){
+                    if(board[i][j] == board[i+1][j]
+                            && board[i][j] == board[i+2][j]
+                            && board[i][j] == board[i+3][j]){
                         return true;
                     }
                 }
