@@ -61,6 +61,10 @@ class Game {
         return true;
     }
 
+    public boolean seek4(){
+        return false;
+    }
+
     public void printBoard(){
         for(int l = 0; l < size; l++){
             System.out.print("==");
