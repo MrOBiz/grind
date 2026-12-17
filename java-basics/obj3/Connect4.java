@@ -168,8 +168,23 @@ class Game {
 
         System.out.println();
     }
+
+    public boolean isFull(){
+        for(int i = 0; i < size; i++){
+            if(board[0][i] == 0) return true;;
+        }
+        return true;
+    }
 }
 
 class Match{
-    private
+    private Human human;
+    private Computer computer;
+    private Game game;
+
+    public Match(Human human, Computer computer, Game game){
+        this.human = human;
+        this.computer = computer;
+        this.game = game;
+    }
 }
