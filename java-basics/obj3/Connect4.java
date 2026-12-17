@@ -62,7 +62,9 @@ class Computer extends Player{
 
     @Override
     public void play(Game game){
-
+        for(int i = 0; i < game.getSize(); i++){
+            if(game.playToken(i, getColor())) break;
+        }
     }
 }
 
@@ -168,4 +170,6 @@ class Game {
     }
 }
 
-class Match{ }
+class Match{
+    private
+}
