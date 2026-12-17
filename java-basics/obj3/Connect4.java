@@ -6,11 +6,11 @@ public class Connect4 {
     public static Scanner sc = new Scanner(System.in);
     public static void main(String[] args){
         Game g = new Game();
-        g.printBoard();
-        g.playToken(0,1);
-        g.playToken(0,2);
-        g.printBoard();
+        Human h = new Human(1, "Drew");
+        Computer c = new Computer(2, "Alex");
+        Match m = new Match(h, c, g);
 
+        m.play();
     }
 }
 
