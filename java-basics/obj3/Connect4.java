@@ -171,7 +171,7 @@ class Game {
 
     public boolean isFull(){
         for(int i = 0; i < size; i++){
-            if(board[0][i] == 0) return true;;
+            if(board[0][i] == 0) return false;
         }
         return true;
     }
@@ -186,5 +186,29 @@ class Match{
         this.human = human;
         this.computer = computer;
         this.game = game;
+    }
+
+    public void play(){
+        while(true){
+            computer.play(game);
+            if(game.seek4()){
+                System.out.println("COMPUTER WINS!");
+                break;
+            }
+            if(game.isFull()){
+                System.out.println("IT'S A DRAW!");
+                break;
+            }
+
+            human.play(game);
+            if(game.seek4()){
+                System.out.println(human.getName() + " WINS!");
+                break;
+            }
+            if(game.isFull()){
+                System.out.println("IT'S A DRAW!");
+                break;
+            }
+        }
     }
 }
